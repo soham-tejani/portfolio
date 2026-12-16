@@ -5,6 +5,7 @@ import { EXPERIENCE } from "./profile"
 
 // Image paths are relative to the built index.html at the repo root.
 const W = "./assets/work/"
+const L = W + "logos/"
 // Stock photos (Unsplash License) for projects without screenshots of their own.
 const U = "https://images.unsplash.com/photo-"
 
@@ -41,12 +42,14 @@ function App() {
       cvNote="scan for my resume"
       languages={[]}
       tools={[
-        { name: "Ruby", mark: "Rb", bg: "#cc342d", fg: "#ffffff", note: "my primary language since day one" },
-        { name: "Rails", mark: "RoR", bg: "#1a1a1a", fg: "#ff5a52", note: "MVC, microservices and domain-driven design" },
-        { name: "React", mark: "Re", bg: "#20232a", fg: "#61dafb", note: "data-rich reporting UIs with Redux and GraphQL" },
-        { name: "PostgreSQL", mark: "Pg", bg: "#336791", fg: "#ffffff", note: "queries tuned for 2M-row datasets" },
-        { name: "Kafka", mark: "Kf", bg: "#231f20", fg: "#ffffff", note: "event streaming for 2M+ products a day" },
-        { name: "Docker", mark: "Dk", bg: "#2496ed", fg: "#ffffff", note: "with AWS, Google Cloud and Kubernetes" },
+        { name: "Ruby", mark: "Rb", logo: L + "ruby.png", bg: "#ffffff", fg: "#cc342d", note: "my primary language since day one" },
+        { name: "Rails", mark: "RoR", logo: L + "rails.png", bg: "#ffffff", fg: "#cc0000", note: "MVC, microservices and domain-driven design" },
+        { name: "React", mark: "Re", logo: L + "react-js.png", bg: "#20232a", fg: "#61dafb", note: "data-rich reporting UIs with Redux and GraphQL" },
+        { name: "PostgreSQL", mark: "Pg", logo: L + "postgresql.png", bg: "#ffffff", fg: "#336791", note: "queries tuned for 2M-row datasets" },
+        { name: "MySQL", mark: "My", logo: L + "mysql.png", bg: "#ffffff", fg: "#00758f", note: "relational modelling and query optimisation" },
+        { name: "Kafka", mark: "Kf", logo: L + "kafka.png", bg: "#ffffff", fg: "#231f20", note: "event streaming for 2M+ products a day" },
+        { name: "Docker", mark: "Dk", logo: L + "docker.png", bg: "#ffffff", fg: "#2496ed", note: "containerised development and deployment" },
+        { name: "AWS", mark: "AWS", logo: L + "aws.png", bg: "#ffffff", fg: "#ff9900", note: "with Google Cloud, Heroku and DigitalOcean" },
       ]}
       toolNote="hover a tool"
       skillsIntro="Back-end focused and full-stack in practice: scalable APIs, real-time systems, thorough test suites and the observability that keeps production healthy."
