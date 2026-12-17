@@ -7,6 +7,20 @@ import { EXPERIENCE } from "./profile"
 // built resume.html at the repo root.
 const PDF = "./assets/Soham-Tejani-Resume.pdf"
 
+// Hand-drawn cursive "Soham" (one subpath per stroke, 52 units tall, baseline
+// at y=38). The template animates it as if written with a pen.
+const SIGNATURE = {
+  width: 104,
+  d: [
+    "M22 13 C19 8 9 8 8 14 C7 20 21 21 21 29 C21 36 11 40 4 35",
+    "M38 28 C36 24 28 24 27 31 C26 37 35 39 37 33 C38 30 37 27 35 26 C38 28 41 29 43 27",
+    "C46 22 50 12 48 9 C46 7 43 10 43 16 L43 38 C44 30 47 26 50 26 C54 26 54 30 54 34 C54 37 56 38 58 36",
+    "M68 28 C66 24 59 25 59 32 C59 37 66 38 68 31 L68 26 C68 30 67 35 68 37 C69 38 71 38 73 35",
+    "C74 29 75 26 76 26 C76 30 76 34 76 38 C76 30 79 26 81 26 C84 26 84 30 84 38 C84 30 87 26 89 26 C92 26 92 30 92 35 C92 38 95 38 98 35",
+    "M6 45 C30 42 70 42 100 44",
+  ].join(" "),
+}
+
 function Resume() {
   return (
     <SidebarPortfolioTemplate
@@ -14,6 +28,7 @@ function Resume() {
       role="Sr. Software Engineer"
       bio="Designing and delivering scalable, high-performance web applications with Ruby on Rails, React, PostgreSQL and MySQL."
       avatarSrc="./assets/work/portrait.jpg"
+      signaturePath={SIGNATURE}
       details={[
         { icon: "pin", label: "Surat, Gujarat, India" },
         { icon: "briefcase", label: EXPERIENCE + " of professional experience" },

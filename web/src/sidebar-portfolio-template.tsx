@@ -71,6 +71,8 @@ export interface SidebarPortfolioTemplateProps {
   avatar?: { skin?: string; hair?: string; shirt?: string; backdrop?: string }
   /** Show the signature under the bio. It is generated from `name`. */
   signature?: boolean
+  /** A hand-drawn signature (SVG path in a 52-unit-tall box) to use instead of the generated one. */
+  signaturePath?: { d: string; width: number }
   details?: SptDetail[]
   socials?: SptSocial[]
   email?: string
@@ -951,6 +953,7 @@ export default function SidebarPortfolioTemplate({
   avatarSrc,
   avatar,
   signature = true,
+  signaturePath,
   details = DEFAULT_DETAILS,
   socials = DEFAULT_SOCIALS,
   email = "hello@oliverrowland.dev",
@@ -1018,7 +1021,7 @@ export default function SidebarPortfolioTemplate({
   }
 
   const aboutParas = (Array.isArray(about) ? about : [about]).filter(Boolean)
-  const sig = React.useMemo(() => signatureOf(name), [name])
+  const sig = React.useMemo(() => signaturePath ?? signatureOf(name), [signaturePath, name])
   const sections = (
     [
       ["about", L.about, aboutParas.length > 0 || keySkills.length > 0],
